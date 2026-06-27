@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Global - Premium Educational Hub (Grades 5-12)</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #050208;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(14, 8, 22, 0.75);
+            --card-border: rgba(219, 39, 119, 0.16);
+            --sidebar-bg: rgba(18, 9, 30, 0.7);
+            --widget-bg: rgba(22, 12, 35, 0.85);
+            --glow-color-1: rgba(147, 51, 234, 0.15);
+            --glow-color-2: rgba(0, 242, 254, 0.1);
+            --accent-pink: #db2777;
+            --accent-violet: #a855f7;
+            --accent-cyan: #00f2fe;
+            --glass-blur: 32px;
+        }
+
+        body.is-light {
+            --bg-color: #f6f3f8;
+            --text-primary: #12091f;
+            --text-secondary: #5a4b6e;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(147, 51, 234, 0.12);
+            --sidebar-bg: rgba(245, 240, 250, 0.85);
+            --widget-bg: rgba(255, 255, 255, 0.9);
+            --glow-color-1: rgba(147, 51, 234, 0.05);
+            --glow-color-2: rgba(0, 242, 254, 0.04);
+            --accent-pink: #be185d;
+            --accent-violet: #7c3aed;
+            --accent-cyan: #0891b2;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .display-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        /* Hide standard cursor on desktop and initialize bubble cursor */
+        @media (min-width: 1024px) {
+            body { cursor: none; }
+            a, button, input, textarea, select, [role="button"], label {
+                cursor: none !important;
+            }
+        }
+        
+        .bubble-cursor {
+            width: 38px;
+            height: 38px;
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.8) 0%, rgba(219, 39, 119, 0.25) 35%, rgba(0, 242, 254, 0.08) 75%, transparent 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+            transition: width 0.15s ease-out, height 0.15s ease-out;
+            box-shadow: inset -3px -3px 8px rgba(0,0,0,0.15), inset 3px 3px 8px rgba(255,255,255,0.4), 0 8px 20px rgba(219,39,119,0.1);
+            backdrop-filter: blur(1px);
+            display: none;
+        }
+
+        body.is-light .bubble-cursor {
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(124, 58, 237, 0.18) 40%, transparent 90%);
+            border: 1.5px solid rgba(124, 58, 237, 0.55);
+            box-shadow: inset -2px -2px 6px rgba(0,0,0,0.05), inset 3px 3px 6px rgba(255,255,255,0.65);
+        }
+
+        .levitating-bubble {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 50%;
+            will-change: transform;
+            background: radial-gradient(circle at 35% 35%, 
+                rgba(255, 255, 255, 0.65) 0%, 
+                rgba(219, 39, 119, 0.2) 30%, 
+                rgba(0, 242, 254, 0.1) 60%, 
+                rgba(168, 85, 247, 0.05) 85%,
+                transparent 100%
+            );
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 
+                inset -15px -15px 35px rgba(0, 0, 0, 0.45),
+                inset 12px 12px 22px rgba(255, 255, 255, 0.5),
+                0 25px 45px rgba(219, 39, 119, 0.15),
+                0 10px 25px rgba(0, 242, 254, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .bubble-specular {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: 25%;
+            height: 25%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 80%);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+        }
+
+        .bubble-asset-1 {
+            width: 260px;
+            height: 260px;
+            top: 15%;
+            left: 5%;
+            animation: float-drift-y 14s ease-in-out infinite alternate;
+        }
+
+        .bubble-asset-2 {
+            width: 320px;
+            height: 320px;
+            bottom: 12%;
+            right: 4%;
+            animation: float-drift-y-reverse 18s ease-in-out infinite alternate;
+        }
+
+        .bubble-asset-3 {
+            width: 200px;
+            height: 200px;
+            top: 5%;
+            right: 15%;
+            animation: float-drift-y 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-drift-y {
+            0% { transform: translate3d(0, -30px, 0) scale(1) rotate(0deg); }
+            100% { transform: translate3d(15px, 30px, 0) scale(1.05) rotate(360deg); }
+        }
+        @keyframes float-drift-y-reverse {
+            0% { transform: translate3d(0, 40px, 0) scale(1) rotate(0deg); }
+            100% { transform: translate3d(-20px, -40px, 0) scale(0.95) rotate(-360deg); }
+        }
+
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--glow-color-1) 0%, transparent 70%);
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-surface {
+            background: var(--card-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--card-border);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card-hover {
+            transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(219, 39, 119, 0.35);
+            box-shadow: 0 15px 30px rgba(219, 39, 119, 0.1);
+        }
+
+        @keyframes sound-wave-pulse {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            animation: sound-wave-pulse 1s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.35s; }
+
+        @keyframes float-up-game-bubble {
+            0% { transform: translateY(320px) scale(0.85); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.1); opacity: 0; }
+        }
+        .game-bubble-node {
+            animation: float-up-game-bubble 6.5s linear forwards;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- Ambient particles and sparks canvas -->
+    <canvas id="ambient-bubble-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-[999] hidden"></canvas>
+
+    <div class="bubble-cursor" id="custom-cursor"></div>
+
+    <div class="ambient-glow top-10 left-[-150px]"></div>
+    <div class="ambient-glow bottom-20 right-[-150px]"></div>
+
+    <!-- Realistic glass bubbles -->
+    <div class="levitating-bubble bubble-asset-1"><div class="bubble-specular"></div></div>
+    <div class="levitating-bubble bubble-asset-2"><div class="bubble-specular"></div></div>
+    <div class="levitating-bubble bubble-asset-3"><div class="bubble-specular"></div></div>
+
+    <header class="sticky top-0 z-50 glass-surface border-b border-purple-900/10 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-pink-600 to-purple-600 flex items-center justify-center shadow-lg border border-pink-500/30">
+                <span class="display-heading font-extrabold text-2xl text-white">S</span>
+            </div>
+            <div>
+                <h1 class="display-heading font-extrabold text-xl leading-none">SAT <span class="text-pink-500 italic text-lg font-medium">Global</span></h1>
+                <p class="text-[9px] uppercase tracking-widest mt-1 text-slate-400 font-bold">Founder: <span class="text-pink-500">Saadat Bagdatkyzy</span></p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl flex items-center justify-center bg-purple-950/20 border border-purple-900/20 hover:border-pink-500/40 transition">
+                <i id="theme-ico" class="fa-solid fa-sun text-pink-500 text-base"></i>
+            </button>
+            
+            <div class="bg-purple-950/10 border border-purple-900/20 rounded-full px-4 py-1.5 flex items-center space-x-1.5 text-xs">
+                <span class="text-pink-500"><i class="fa-solid fa-fire"></i></span>
+                <span class="font-bold text-pink-500" id="header-streak">10 дней</span>
+            </div>
+
+            <button onclick="switchTab('premium')" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs font-extrabold px-5 py-2.5 rounded-xl transition shadow-md">
+                PRO
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 relative z-10">
+        
+        <aside class="flex flex-col space-y-4 col-span-1">
+            <div class="glass-surface p-4 rounded-3xl border border-purple-900/10 flex flex-col space-y-1">
+                <div class="px-3 py-1 text-[9px] font-bold text-purple-400 uppercase tracking-widest mb-1">MENU</div>
+                
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold transition bg-pink-900/20 text-pink-500 border-l-2 border-pink-500">
+                    <i class="fa-solid fa-house-chimney text-sm"></i>
+                    <span class="display-heading text-sm">Главная</span>
+                </button>
+
+                <button onclick="switchTab('daily-spark')" id="nav-daily-spark" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-bolt text-sm"></i>
+                    <span class="display-heading text-sm">Daily Spark</span>
+                </button>
+
+                <button onclick="switchTab('ai-arena')" id="nav-ai-arena" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-microphone text-sm"></i>
+                    <span class="display-heading text-sm">AI Voice Arena</span>
+                </button>
+
+                <button onclick="switchTab('exam-lab')" id="nav-exam-lab" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-graduation-cap text-sm"></i>
+                    <span class="display-heading text-sm">Mock-тесты (ielts.gg)</span>
+                </button>
+
+                <button onclick="switchTab('ent-prep')" id="nav-ent-prep" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-book-open text-sm"></i>
+                    <span class="display-heading text-sm">ЕНТ & КЗ Школы</span>
+                </button>
+
+                <button onclick="switchTab('speaking-rooms')" id="nav-speaking-rooms" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-users text-sm"></i>
+                    <span class="display-heading text-sm">Спикинг комнаты</span>
+                </button>
+
+                <button onclick="switchTab('game-arena')" id="nav-game-arena" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-gamepad text-sm"></i>
+                    <span class="display-heading text-sm">Game Arena</span>
+                </button>
+
+                <button onclick="switchTab('future-leaders')" id="nav-future-leaders" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-earth-americas text-sm"></i>
+                    <span class="display-heading text-sm">Future Leaders</span>
+                </button>
+
+                <button onclick="switchTab('documents')" id="nav-documents" class="nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent">
+                    <i class="fa-solid fa-file-invoice text-sm"></i>
+                    <span class="display-heading text-sm">Документы</span>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="px-3 text-[9px] font-bold text-pink-500 uppercase tracking-widest">Виджеты на столе</div>
+                
+                <!-- Weekly Streak Tracker (Cheat button removed for natural progress) -->
+                <div class="glass-surface p-4 rounded-3xl border border-purple-900/10 space-y-3">
+                    <div class="flex items-center justify-between border-b border-purple-900/10 pb-1.5">
+                        <span class="text-[10px] uppercase font-bold text-pink-500 tracking-wider">Ударные Дни</span>
+                        <span class="bg-pink-500/20 text-pink-500 text-[10px] px-2.5 py-0.5 rounded-full font-bold" id="widget-streak-status">10 Дней</span>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center mt-1">
+                        <div class="p-1 rounded bg-pink-500 text-white text-xs font-bold flex flex-col items-center">П<i class="fa-solid fa-fire text-[8px] mt-0.5"></i></div>
+                        <div class="p-1 rounded bg-pink-500 text-white text-xs font-bold flex flex-col items-center">В<i class="fa-solid fa-fire text-[8px] mt-0.5"></i></div>
+                        <div class="p-1 rounded bg-pink-500 text-white text-xs font-bold flex flex-col items-center">С<i class="fa-solid fa-fire text-[8px] mt-0.5"></i></div>
+                        <div class="p-1 rounded bg-pink-500 text-white text-xs font-bold flex flex-col items-center">Ч<i class="fa-solid fa-fire text-[8px] mt-0.5"></i></div>
+                        <div class="p-1 rounded bg-pink-500 text-white text-xs font-bold flex flex-col items-center">П<i class="fa-solid fa-fire text-[8px] mt-0.5"></i></div>
+                        <div class="p-1 rounded bg-purple-950/20 border border-purple-900/20 text-slate-500 text-xs flex flex-col items-center">С<i class="fa-regular fa-circle text-[8px] mt-0.5"></i></div>
+                        <div class="p-1 rounded bg-purple-950/20 border border-purple-900/20 text-slate-500 text-xs flex flex-col items-center">В<i class="fa-regular fa-circle text-[8px] mt-0.5"></i></div>
+                    </div>
+                </div>
+
+                <!-- Word of the day with weekly limit of 250 cards free -->
+                <div class="glass-surface p-4 rounded-3xl border border-purple-900/10">
+                    <div class="flex items-center justify-between mb-2 border-b border-purple-900/10 pb-1.5">
+                        <span class="text-[10px] uppercase font-bold text-purple-400 tracking-wider">Слово Дня</span>
+                        <button onclick="changeWidgetWord()" class="text-pink-500 hover:text-purple-500 text-xs transition"><i class="fa-solid fa-rotate"></i></button>
+                    </div>
+                    <div id="word-widget-content" class="space-y-1">
+                        <h4 class="font-extrabold text-lg text-pink-500 animate-pulse" id="widget-word">Anomalous</h4>
+                        <p class="text-[10px] text-slate-400">adjective /əˈnɒm.ə.ləs/</p>
+                        <p class="text-xs font-medium leading-relaxed text-slate-300" id="widget-def">Аномальный, необычный. Отклоняющийся от общей нормы.</p>
+                        <div class="pt-2">
+                            <button onclick="saveWord()" class="w-full py-1.5 text-[9px] bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-lg hover:bg-purple-500 hover:text-white transition font-extrabold uppercase tracking-wider">
+                                Добавить в словарь (250 в неделю)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="col-span-1 lg:col-span-3 min-h-[500px]">
+            
+            <!-- TAB 1: HOME -->
+            <div id="tab-home" class="tab-content space-y-6">
+                <div class="bg-gradient-to-br from-[#120617]/40 to-[#1c0827]/30 p-8 rounded-3xl border border-purple-900/20 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden glass-surface">
+                    <div class="space-y-3 text-center md:text-left relative z-10">
+                        <span class="bg-pink-900/20 text-pink-500 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-pink-500/20">Глобальное равенство знаний • 5-12 классы</span>
+                        <h2 class="display-heading font-extrabold text-3xl md:text-5xl leading-tight">Образование без границ.</h2>
+                        <p class="text-sm text-slate-400 max-w-xl leading-relaxed">Симулятор устной сдачи с ИИ, детальный разбор мок-тестов SAT/IELTS, интерактивная подготовка к ЕНТ, НИШ, РФМШ и БИЛ, игровые дуэли и подготовка к грантам FLEX.</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-center bg-purple-950/30 border border-purple-900/30 p-5 rounded-2xl min-w-[170px] relative z-10">
+                        <span class="text-[9px] text-pink-500 uppercase font-bold tracking-widest mb-1">Безлимитный тариф</span>
+                        <span class="display-heading text-lg font-extrabold tracking-wider text-white" id="timer-left">ИИ 24/7 FREE</span>
+                        <span class="text-[9px] text-slate-400 mt-1">бесплатно для Казахстана</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Modules for Subjects and Core Disciplines -->
+                <div class="space-y-4">
+                    <h3 class="display-heading font-extrabold text-xl text-white flex items-center justify-between">
+                        <span>📚 Интерактивные модули (Нажми для теста!)</span>
+                        <span class="text-xs text-pink-500 font-bold uppercase">Быстрая Практика</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div onclick="startInstantSubjectTest('algebra')" class="glass-surface p-5 rounded-2xl space-y-2 cursor-pointer glass-card-hover">
+                            <div class="w-10 h-10 rounded-xl bg-pink-950/15 border border-pink-500/25 flex items-center justify-center text-pink-500"><i class="fa-solid fa-calculator"></i></div>
+                            <h4 class="font-bold text-sm text-slate-100">Алгебра & SAT Math</h4>
+                            <p class="text-[11px] text-slate-400">Системы уравнений, геометрия и текстовые задачи SAT.</p>
+                        </div>
+                        <div onclick="startInstantSubjectTest('physics')" class="glass-surface p-5 rounded-2xl space-y-2 cursor-pointer glass-card-hover">
+                            <div class="w-10 h-10 rounded-xl bg-purple-950/15 border border-purple-500/25 flex items-center justify-center text-purple-400"><i class="fa-solid fa-flask"></i></div>
+                            <h4 class="font-bold text-sm text-slate-100">Physics Core</h4>
+                            <p class="text-[11px] text-slate-400">Динамика жидкостей, законы Ньютона и сила трения.</p>
+                        </div>
+                        <div onclick="startInstantSubjectTest('chemistry')" class="glass-surface p-5 rounded-2xl space-y-2 cursor-pointer glass-card-hover">
+                            <div class="w-10 h-10 rounded-xl bg-blue-950/15 border border-blue-500/25 flex items-center justify-center text-blue-400"><i class="fa-solid fa-atom"></i></div>
+                            <h4 class="font-bold text-sm text-slate-100">Chemistry Core</h4>
+                            <p class="text-[11px] text-slate-400">Таблица Менделеева, валентность и химические связи.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diamond League Leaderboard -->
+                <div class="glass-surface p-6 rounded-3xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-purple-900/10 pb-3">
+                        <h3 class="display-heading font-extrabold text-xl text-white">🏆 Лидеры Алмазной Лиги</h3>
+                        <span class="text-[9px] text-pink-500 font-bold bg-pink-500/10 px-2.5 py-1 rounded-full border border-pink-500/20 uppercase tracking-wider">Еженедельный зачет</span>
+                    </div>
+                    
+                    <div class="space-y-2" id="leaderboard-container"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: DAILY SPARK -->
+            <div id="tab-daily-spark" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-6">
+                    <div class="flex items-center justify-between border-b border-purple-900/10 pb-4">
+                        <div>
+                            <h2 class="display-heading font-extrabold text-2xl text-white">✨ Daily Spark & Рекомендации</h2>
+                            <p class="text-xs text-slate-400">Утренние напутствия от Саадат, разборы популярных треков, фильмов, книг и умных мемов!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-pink-950/10 to-purple-950/10 p-5 rounded-2xl border-l-4 border-pink-500 transition-all">
+                        <div class="flex items-center space-x-2 text-pink-500 font-bold text-xs mb-1.5">
+                            <i class="fa-solid fa-heart animate-bounce"></i>
+                            <span id="streak-quote-title">Пожелание от Саадат</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed italic font-semibold" id="dynamic-streak-quote">
+                            "Загрузка мудрого напутствия..."
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex space-x-2 border-b border-purple-900/10 pb-3 overflow-x-auto no-scrollbar">
+                            <button onclick="toggleSparkCategory('music')" id="btn-spark-music" class="spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap">🎵 Музыка</button>
+                            <button onclick="toggleSparkCategory('cinema')" id="btn-spark-cinema" class="spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">🍿 Кино & Сериалы</button>
+                            <button onclick="toggleSparkCategory('cartoons')" id="btn-spark-cartoons" class="spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">🧸 Мультфильмы</button>
+                            <button onclick="toggleSparkCategory('books')" id="btn-spark-books" class="spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">📚 Книги</button>
+                            <button onclick="toggleSparkCategory('memes')" id="btn-spark-memes" class="spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">🤪 Умные Мемы</button>
+                        </div>
+
+                        <!-- Music Analysis -->
+                        <div id="spark-music" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl flex flex-col justify-between space-y-3">
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <h4 class="font-bold text-slate-200">Ocean Eyes</h4>
+                                            <p class="text-[10px] text-pink-500 font-bold">Billie Eilish</p>
+                                        </div>
+                                        <div class="flex items-end space-x-1 h-5 w-8 hidden" id="billie-eq">
+                                            <div class="eq-bar w-1 h-full bg-pink-500 rounded-full"></div>
+                                            <div class="eq-bar w-1 h-5 bg-pink-500 rounded-full"></div>
+                                            <div class="eq-bar w-1 h-3 bg-pink-500 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Фраза <i>"can't stop staring"</i> — классическая идиома. Синоним для IELTS: <i>"captivated by"</i>.</p>
+                                    <button onclick="listenSong('billie')" class="w-full py-1.5 bg-pink-500/10 text-pink-500 rounded-xl text-xs font-bold transition">Слушать и разобрать (+10 XP)</button>
+                                </div>
+
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl flex flex-col justify-between space-y-3">
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <h4 class="font-bold text-slate-200">Blank Space</h4>
+                                            <p class="text-[10px] text-pink-500 font-bold">Taylor Swift</p>
+                                        </div>
+                                        <div class="flex items-end space-x-1 h-5 w-8 hidden" id="taylor-eq">
+                                            <div class="eq-bar w-1 h-full bg-pink-500 rounded-full"></div>
+                                            <div class="eq-bar w-1 h-5 bg-pink-500 rounded-full"></div>
+                                            <div class="eq-bar w-1 h-3 bg-pink-500 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Строка <i>"dressed like a daydream"</i>. Пример запоминающейся литературной антитезы.</p>
+                                    <button onclick="listenSong('taylor')" class="w-full py-1.5 bg-pink-500/10 text-pink-500 rounded-xl text-xs font-bold transition">Слушать и разобрать (+10 XP)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cinema Analysis -->
+                        <div id="spark-cinema" class="space-y-4 hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full font-bold">A2-B1 Level</span>
+                                        <span class="text-yellow-500 text-xs"><i class="fa-solid fa-star"></i> 9.4</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-200">Wednesday</h4>
+                                    <p class="text-xs text-slate-400">Саркастический слог, богатство синонимов и чёткое американское произношение.</p>
+                                    <button onclick="showToast('Словарный список скачан!')" class="w-full py-2 bg-purple-50/5 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-xl transition">Скачать разбор слов</button>
+                                </div>
+
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] bg-pink-500/10 text-pink-500 px-2 py-0.5 rounded-full font-bold">B2-C1 Level</span>
+                                        <span class="text-yellow-500 text-xs"><i class="fa-solid fa-star"></i> 8.9</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-200">Harry Potter and the Sorcerer's Stone</h4>
+                                    <p class="text-xs text-slate-400">Британский классический акцент для подготовки к IELTS Listening.</p>
+                                    <button onclick="showToast('Словарный список скачан!')" class="w-full py-2 bg-purple-50/5 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-xl transition">Скачать разбор слов</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cartoons Analysis -->
+                        <div id="spark-cartoons" class="space-y-4 hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full font-bold">General Vocab</span>
+                                        <span class="text-yellow-500 text-xs"><i class="fa-solid fa-star"></i> 9.0</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-200">Inside Out (Головоломка)</h4>
+                                    <p class="text-xs text-slate-400">Идеально для пополнения лексикона описания сложных чувств и эмоций.</p>
+                                    <button onclick="showToast('Лексический пак Inside Out скачан!')" class="w-full py-2 bg-purple-50/5 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-xl transition">Скачать вокабуляр</button>
+                                </div>
+
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full font-bold">Slang & Idioms</span>
+                                        <span class="text-yellow-500 text-xs"><i class="fa-solid fa-star"></i> 9.2</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-200">Gravity Falls</h4>
+                                    <p class="text-xs text-slate-400">Разбор современного сленга и популярных идиом в игровом фэнтези.</p>
+                                    <button onclick="showToast('Лексический пак Gravity Falls скачан!')" class="w-full py-2 bg-purple-50/5 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-xl transition">Скачать вокабуляр</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Books Analysis -->
+                        <div id="spark-books" class="space-y-4 hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] bg-red-500/10 text-red-400 px-2 py-0.5 rounded-full font-bold">SAT Reading Choice</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-200">George Orwell — "1984"</h4>
+                                    <p class="text-xs text-slate-400">Сложная политическая лексика. Рекомендовано для поднятия балла в SAT Reading.</p>
+                                    <button onclick="showToast('Саммари и вокабуляр 1984 отправлены!')" class="w-full py-2 bg-purple-50/5 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-xl transition">Изучить главу</button>
+                                </div>
+
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] bg-red-500/10 text-red-400 px-2 py-0.5 rounded-full font-bold">IELTS Writing Prep</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-200">Jane Austen — "Pride and Prejudice"</h4>
+                                    <p class="text-xs text-slate-400">Строгий академический тон, обилие изящных вводных конструкций.</p>
+                                    <button onclick="showToast('Разбор Pride & Prejudice скачан!')" class="w-full py-2 bg-purple-50/5 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-xl transition">Изучить главу</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Memes Analysis -->
+                        <div id="spark-memes" class="space-y-4 hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-3">
+                                    <div class="h-32 bg-[#0c0514] rounded-xl flex items-center justify-center p-3 text-center border border-purple-900/10">
+                                        <p class="text-sm font-extrabold text-white">Me writing "Furthermore" at the start of every sentence in IELTS Essay</p>
+                                    </div>
+                                    <div class="bg-purple-950/10 p-3 rounded-xl text-xs text-slate-400 leading-relaxed">
+                                        <strong class="text-pink-500">Разбор уловки:</strong> Чрезмерная формализация делает речь неестественной. Экзаменаторы IELTS за это снижают баллы.
+                                    </div>
+                                </div>
+
+                                <div class="bg-purple-950/15 border border-purple-900/10 p-4 rounded-2xl space-y-3">
+                                    <div class="h-32 bg-[#0c0514] rounded-xl flex items-center justify-center p-3 text-center border border-purple-900/10">
+                                        <p class="text-sm font-extrabold text-white">SAT Math: "x is a positive integer"<br>Me: *substitutes -5*</p>
+                                    </div>
+                                    <div class="bg-purple-950/10 p-3 rounded-xl text-xs text-slate-400 leading-relaxed">
+                                        <strong class="text-pink-500">Разбор уловки:</strong> Самая частая ошибка SAT Math — игнорирование условий (integer/positive). Будьте внимательны при подстановке!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: AI VOICE ARENA -->
+            <div id="tab-ai-arena" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-4">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-purple-900/10 pb-4">
+                        <div>
+                            <h2 class="display-heading font-extrabold text-2xl text-white">🎙️ AI Voice Arena</h2>
+                            <p class="text-xs text-slate-400">Устная сдача школьных предметов, НИШ тестов и языковой практики без стеснения.</p>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-purple-950/20 p-2 rounded-xl border border-purple-900/15 text-xs font-bold text-pink-500">
+                            <i class="fa-solid fa-microphone animate-pulse"></i>
+                            <span id="voice-limit-lbl">ИИ Доступ: Безлимитно 24/7</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <button onclick="selectVoiceTutor('casual')" id="tutor-casual" class="voice-tutor-btn p-4 rounded-xl border border-pink-500 bg-pink-500/10 text-left space-y-1 transition duration-200">
+                            <div class="font-extrabold text-sm text-white"><i class="fa-solid fa-comments text-pink-500 mr-2"></i>Casual Friend</div>
+                            <div class="text-[10px] text-slate-400">Дружеские разговоры на жизненные темы для 5-12 классов.</div>
+                        </button>
+                        <button onclick="selectVoiceTutor('ielts')" id="tutor-ielts" class="voice-tutor-btn p-4 rounded-xl border border-purple-900/20 bg-purple-950/15 text-left space-y-1 transition duration-200">
+                            <div class="font-extrabold text-sm text-slate-200"><i class="fa-solid fa-award text-purple-400 mr-2"></i>IELTS Examiner</div>
+                            <div class="text-[10px] text-slate-400">Строгий замер уровня IELTS Speaking с оценкой баллов.</div>
+                        </button>
+                        <button onclick="selectVoiceTutor('physics')" id="tutor-physics" class="voice-tutor-btn p-4 rounded-xl border border-purple-900/20 bg-purple-950/15 text-left space-y-1 transition duration-200">
+                            <div class="font-extrabold text-sm text-slate-200"><i class="fa-solid fa-atom text-blue-400 mr-2"></i>Physics & Chem AI</div>
+                            <div class="text-[10px] text-slate-400">Сдача законов трения, молекул и валентности на английском.</div>
+                        </button>
+                        <button onclick="selectVoiceTutor('flex')" id="tutor-flex" class="voice-tutor-btn p-4 rounded-xl border border-purple-900/20 bg-purple-950/15 text-left space-y-1 transition duration-200">
+                            <div class="font-extrabold text-sm text-slate-200"><i class="fa-solid fa-earth-americas text-emerald-400 mr-2"></i>FLEX Interview</div>
+                            <div class="text-[10px] text-slate-400">Каверзные ситуации о хост-семье, стрессе и культуре США.</div>
+                        </button>
+                    </div>
+
+                    <div class="bg-[#0c0514] rounded-2xl border border-purple-900/15 h-[320px] flex flex-col justify-between">
+                        <div id="voice-chat-box" class="p-4 overflow-y-auto space-y-3 flex-grow no-scrollbar text-xs">
+                            <div class="flex items-start space-x-2">
+                                <div class="w-7 h-7 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-500 font-bold text-xs">AI</div>
+                                <div class="bg-purple-950/25 border border-purple-900/10 p-3 rounded-xl max-w-[80%] text-slate-300" id="tutor-initial-msg">
+                                    Hello there! Ready to practice your English speaking today? 💬
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="voice-analysis-panel" class="hidden px-4 py-2 border-t border-purple-900/10 bg-purple-950/35 text-xs text-slate-400"></div>
+
+                        <div class="p-3 border-t border-purple-900/15 flex items-center space-x-2">
+                            <input type="text" id="voice-chat-input" placeholder="Введите реплику или проговорите..." class="bg-purple-950/40 border border-purple-900/20 rounded-xl px-4 py-2.5 text-xs text-slate-100 flex-grow focus:outline-none focus:border-pink-500">
+                            <button onclick="sendVoiceMessage()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold p-3 rounded-xl transition"><i class="fa-solid fa-paper-plane"></i></button>
+                            <button onclick="simulateVoiceSpeech()" class="bg-purple-950/40 text-pink-500 px-4 py-2.5 rounded-xl text-xs font-bold border border-purple-900/20 flex items-center space-x-1">
+                                <i class="fa-solid fa-microphone"></i>
+                                <span class="hidden md:inline">Имитировать речь</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: EXAM LAB -->
+            <div id="tab-exam-lab" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-6">
+                    <div class="flex justify-between items-center border-b border-purple-900/10 pb-4">
+                        <div>
+                            <h2 class="display-heading font-extrabold text-2xl text-white">🎧 Practice Lab (ielts.gg style)</h2>
+                            <p class="text-xs text-slate-400">Интерактивный тренажер разделов IELTS с мгновенными ИИ-разборами.</p>
+                        </div>
+                    </div>
+
+                    <!-- ielts.gg section tabs -->
+                    <div class="flex space-x-2 border-b border-purple-900/10 pb-3 overflow-x-auto no-scrollbar">
+                        <button onclick="switchIeltsSection('listening')" id="btn-ielts-listening" class="ielts-sub-btn px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap">🎧 Listening</button>
+                        <button onclick="switchIeltsSection('reading')" id="btn-ielts-reading" class="ielts-sub-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">📖 AI Reading</button>
+                        <button onclick="switchIeltsSection('writing')" id="btn-ielts-writing" class="ielts-sub-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">✍️ Writing</button>
+                    </div>
+
+                    <!-- Listening Panel -->
+                    <div id="ielts-listening-box" class="space-y-4">
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl space-y-3">
+                            <h3 class="font-extrabold text-slate-200 text-sm">IELTS Section 1: Travel Reservation</h3>
+                            <div class="flex items-center space-x-3 bg-purple-950/40 p-3 rounded-xl border border-purple-900/20">
+                                <button onclick="toggleAudioSimulation()" class="w-10 h-10 bg-pink-500 hover:bg-pink-600 rounded-full flex items-center justify-center text-white"><i class="fa-solid fa-play" id="audio-play-icon"></i></button>
+                                <div class="flex-grow">
+                                    <div class="h-1 bg-purple-950 rounded-full overflow-hidden">
+                                        <div class="h-1 bg-pink-500 w-0 transition-all duration-300" id="audio-progress-bar"></div>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 mt-1">Имитация воспроизведения аудиодорожки IELTS...</p>
+                                </div>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-xl text-xs text-slate-300 leading-relaxed font-mono" id="listening-transcript">
+                                [Audio Transcript]: Customer wants to reserve a room from the <span class="bg-pink-500/20 text-pink-500 font-bold px-1 rounded hover:bg-pink-500/30 cursor-help" onclick="explainListeningTrick('15th of June')">15th of June</span> for three nights...
+                            </div>
+                            <div class="space-y-2 pt-2">
+                                <p class="text-xs font-bold text-slate-300">Вопрос: When does the customer want to start their reservation?</p>
+                                <input type="text" id="listening-ans-input" placeholder="Введите ваш ответ (например: 15th June)..." class="w-full bg-purple-950/20 border border-purple-900/30 rounded-xl px-4 py-3 text-xs text-slate-100 focus:outline-none focus:border-pink-500">
+                                <button onclick="checkListeningAnswer()" class="bg-pink-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Проверить ответ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Reading Panel with "Locate & Explain" -->
+                    <div id="ielts-reading-box" class="space-y-4 hidden">
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl space-y-3">
+                            <h3 class="font-extrabold text-slate-200 text-sm">Passage: The Impact of Artificial Intelligence</h3>
+                            <div class="p-4 bg-black/40 rounded-xl text-xs text-slate-300 leading-relaxed max-h-[180px] overflow-y-auto no-scrollbar">
+                                Artificial Intelligence (AI) has rapidly transformed the corporate landscape. Although many experts argue that automation could displace manual labor, a significant study suggests that AI actually <span class="bg-pink-500/10 text-pink-400 border border-pink-500/20 px-1 rounded cursor-pointer font-bold" onclick="showLocateExplain('automation', 'Именно здесь кроется ответ на вопрос о влиянии автоматизации на рынок труда!')">creates more creative engineering roles</span> than it destroys. Therefore, the general consensus points towards a positive symbiotic future.
+                            </div>
+                            <p class="text-xs font-bold text-slate-200">Вопрос: What is the main finding regarding automation in the study?</p>
+                            <div class="space-y-2">
+                                <button onclick="chooseReadingOption(true)" class="w-full text-left p-3.5 bg-purple-950/25 border border-purple-900/10 rounded-xl hover:border-pink-500/50 transition text-xs font-semibold">А) Она уничтожает все инженерные профессии</button>
+                                <button onclick="chooseReadingOption(false)" class="w-full text-left p-3.5 bg-purple-950/25 border border-purple-900/10 rounded-xl hover:border-pink-500/50 transition text-xs font-semibold">Б) Она создает больше креативных инженерных вакансий, чем уничтожает</button>
+                            </div>
+                            <div id="locate-explain-box" class="hidden bg-[#0a1510] border-l-4 border-emerald-500 p-4 rounded-r-xl text-xs text-slate-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Writing Panel with Evaluator -->
+                    <div id="ielts-writing-box" class="space-y-4 hidden">
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl space-y-3">
+                            <h3 class="font-extrabold text-slate-200 text-sm">IELTS Writing Task 2 Prompt</h3>
+                            <p class="text-xs text-slate-400 italic bg-black/30 p-3 rounded-lg">"Some people believe that school education should focus entirely on technical skills, while others argue that humanities are equally important. Discuss both views and give your opinion."</p>
+                            <textarea id="ielts-writing-textarea" rows="5" class="w-full bg-purple-950/20 border border-purple-900/30 rounded-xl p-4 text-xs text-slate-100 focus:outline-none focus:border-pink-500" placeholder="Напишите ваше эссе здесь..."></textarea>
+                            <button onclick="analyzeIeltsWriting()" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg">Оценить ИИ-письмо</button>
+                            <div id="ielts-writing-feedback" class="hidden bg-[#130d22] border-l-4 border-pink-500 p-4 rounded-r-xl text-xs text-slate-300"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: ENT & KZ SCHOOLS PREP -->
+            <div id="tab-ent-prep" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-6">
+                    <div>
+                        <h2 class="display-heading font-extrabold text-2xl text-white">🇰🇿 ЕНТ & Поступление в Школы (НИШ, РФМШ, БИЛ)</h2>
+                        <p class="text-xs text-slate-400">Интерактивная подготовка к Единому Национальному Тестированию и вступительным отборам в элитные школы Казахстана для 5-12 классов.</p>
+                    </div>
+
+                    <div class="flex space-x-2 border-b border-purple-900/10 pb-3 overflow-x-auto no-scrollbar">
+                        <button onclick="switchEntSubject('math-lit')" id="btn-ent-math" class="ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap">📐 ЕНТ Мат.грамотность</button>
+                        <button onclick="switchEntSubject('kaz-hist')" id="btn-ent-hist" class="ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">⏳ ЕНТ История КЗ</button>
+                        <button onclick="switchEntSubject('nis-logic')" id="btn-ent-nis" class="ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">🏫 НИШ Логика & Математика</button>
+                        <button onclick="switchEntSubject('rfms-math')" id="btn-ent-rfms" class="ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">📐 РФМШ Олимпиадная база</button>
+                        <button onclick="switchEntSubject('bil-test')" id="btn-ent-bil" class="ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">🏰 БИЛ Логические задачи</button>
+                    </div>
+
+                    <div class="bg-purple-950/10 p-5 rounded-2xl border border-purple-900/15 space-y-4">
+                        <div class="flex justify-between items-center border-b border-purple-900/10 pb-2">
+                            <span class="text-xs font-bold text-pink-500 uppercase tracking-wide" id="ent-subject-title">Математическая грамотность</span>
+                            <span class="text-xs text-slate-500 font-bold" id="ent-progress-lbl">Вопрос 1 из 2</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed font-semibold" id="ent-question-text">
+                            Загрузка вопроса...
+                        </p>
+
+                        <div class="flex flex-col space-y-2 pt-2" id="ent-options-box"></div>
+
+                        <div id="ent-explanation" class="hidden bg-[#0a1510] border-l-4 border-emerald-500 p-4 rounded-r-xl space-y-1 mt-4">
+                            <h4 class="font-extrabold text-emerald-400 text-sm flex items-center" id="ent-result-status"><i class="fa-solid fa-circle-check mr-2"></i>Верно!</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed" id="ent-explanation-text">
+                                Пояснение к ответу...
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="loadNextEntQuestion()" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-xs px-6 py-3 rounded-xl transition shadow-lg">Следующий Вопрос ➔</button>
+                        <div class="text-xs text-slate-400 font-semibold self-center" id="ent-score-counter">Очки: 0 XP</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: SPEAKING ROOMS -->
+            <div id="tab-speaking-rooms" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-6">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-purple-900/10 pb-4">
+                        <div>
+                            <h2 class="display-heading font-extrabold text-2xl text-white">👥 Peer Speaking Rooms</h2>
+                            <p class="text-xs text-slate-400">Вступай в голосовые учебные комнаты и тренируй устную речь с другими ребятами!</p>
+                        </div>
+                        <button onclick="showToast('Вы успешно создали новую спикинг комнату!')" class="bg-pink-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-plus mr-1.5"></i>Создать свою</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[9px] bg-pink-500/10 text-pink-500 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">FLEX Semi-finalists</span>
+                                    <div class="flex items-center space-x-1 text-slate-400 text-xs"><i class="fa-solid fa-users"></i><span class="font-bold">3/5</span></div>
+                                </div>
+                                <h4 class="font-bold text-sm text-slate-100">FLEX Mock Interview Prep KAZ</h4>
+                                <p class="text-[11px] text-slate-400">Обсуждаем вопросы хост-семьи и лидерства. Вход только на английском!</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex -space-x-2">
+                                    <div class="w-7 h-7 rounded-full bg-pink-500 border-2 border-purple-950 flex items-center justify-center font-bold text-[9px]">AN</div>
+                                    <div class="w-7 h-7 rounded-full bg-blue-500 border-2 border-purple-950 flex items-center justify-center font-bold text-[9px]">AR</div>
+                                    <div class="w-7 h-7 rounded-full bg-emerald-500 border-2 border-purple-950 flex items-center justify-center font-bold text-[9px]">DI</div>
+                                </div>
+                                <button onclick="joinSpeakingRoom('FLEX Mock Interview Prep KAZ')" class="bg-pink-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Войти в комнату</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[9px] bg-purple-500/10 text-purple-400 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">IELTS speaking</span>
+                                    <div class="flex items-center space-x-1 text-slate-400 text-xs"><i class="fa-solid fa-users"></i><span class="font-bold">2/5</span></div>
+                                </div>
+                                <h4 class="font-bold text-sm text-slate-100">IELTS Part 2 Cue Cards Practice</h4>
+                                <p class="text-[11px] text-slate-400">Тренируем устные спичи по карточкам на 2 минуты.</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex -space-x-2">
+                                    <div class="w-7 h-7 rounded-full bg-purple-500 border-2 border-purple-950 flex items-center justify-center font-bold text-[9px]">SO</div>
+                                    <div class="w-7 h-7 rounded-full bg-yellow-500 border-2 border-purple-950 flex items-center justify-center font-bold text-[9px]">KA</div>
+                                </div>
+                                <button onclick="joinSpeakingRoom('IELTS Part 2 Practice')" class="bg-pink-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Войти в комнату</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="active-speaking-panel" class="hidden bg-[#0c0514] border border-purple-900/15 p-5 rounded-2xl space-y-5">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-slate-200" id="active-room-title">Комната</h4>
+                                <p class="text-[10px] text-slate-400">Вы вошли в аудиоканал</p>
+                            </div>
+                            <button onclick="leaveSpeakingRoom()" class="bg-red-500/20 text-red-400 text-xs font-bold px-4 py-2 rounded-xl border border-red-500/30">Выйти</button>
+                        </div>
+
+                        <div class="flex justify-center space-x-8 py-4">
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="relative">
+                                    <div class="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center font-bold text-white text-xs border-2 border-pink-500 animate-bounce">AN</div>
+                                    <span class="absolute -bottom-1 -right-1 bg-pink-600 rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-microphone text-white"></i></span>
+                                </div>
+                                <span class="text-xs text-slate-300">Аня (Speaking...)</span>
+                            </div>
+
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="relative">
+                                    <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center font-bold text-white text-xs">AR</div>
+                                    <span class="absolute -bottom-1 -right-1 bg-purple-950 rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-microphone-slash text-slate-500"></i></span>
+                                </div>
+                                <span class="text-xs text-slate-300">Арсен (Muted)</span>
+                            </div>
+
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="relative">
+                                    <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center font-bold text-white text-xs">YOU</div>
+                                    <span class="absolute -bottom-1 -right-1 bg-pink-600 rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-microphone text-white animate-pulse"></i></span>
+                                </div>
+                                <span class="text-xs text-pink-500 font-bold">Ты</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: GAME ARENA -->
+            <div id="tab-game-arena" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-purple-900/10 pb-4">
+                        <div>
+                            <h2 class="display-heading font-extrabold text-2xl text-white">🎮 Game Arena</h2>
+                            <p class="text-xs text-slate-400">Выбирай интеллектуальную дуэль и побеждай!</p>
+                        </div>
+                        <span class="text-xs bg-pink-500/10 text-pink-500 px-3 py-1.5 rounded-lg border border-pink-500/20 font-bold" id="game-coins">Коины: 150 🪙</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="games-lobby-list">
+                        <!-- Game 1: Vocab Duel -->
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="font-extrabold text-slate-200">Словарный Баттл на Пузырях</h3>
+                                <p class="text-xs text-slate-400 mt-1">Лопни правильный пузырь с переводом слова до того, как бот Аня заберет твой балл!</p>
+                            </div>
+                            <button onclick="startGame('bubbles')" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-xs py-2.5 rounded-xl transition shadow-md">Играть вокабуляр</button>
+                        </div>
+
+                        <!-- Game 2: Formula Rush -->
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="font-extrabold text-slate-200">⚡ Formula Rush (Формульный штурм)</h3>
+                                <p class="text-xs text-slate-400 mt-1">Быстрый подбор формул физики, химии и математики НИШ на скорость!</p>
+                            </div>
+                            <button onclick="startGame('formulas')" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-xs py-2.5 rounded-xl transition shadow-md">Запустить штурм</button>
+                        </div>
+                    </div>
+
+                    <!-- Bubbles Game Panel -->
+                    <div id="game-pane-bubbles" class="hidden p-5 bg-[#090412] rounded-2xl border border-purple-900/20 space-y-4">
+                        <div class="flex justify-between items-center text-xs text-slate-400">
+                            <div><span class="font-bold text-pink-500">Ты: </span><span id="player-score" class="font-extrabold text-white bg-pink-500/20 px-2 py-0.5 rounded">0</span></div>
+                            <div class="font-bold uppercase tracking-widest">Раунд <span id="round-num">1</span>/3</div>
+                            <div><span id="bot-score" class="font-extrabold text-white bg-purple-500/20 px-2 py-0.5 rounded">0</span><span class="font-bold text-purple-400"> :Бот Аня</span></div>
+                        </div>
+                        <div class="w-full bg-purple-950/20 rounded-full h-1 overflow-hidden">
+                            <div class="bg-purple-500 h-1 w-0 transition-all duration-300" id="bot-thinking-bar"></div>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-[9px] text-pink-500 font-extrabold uppercase">Переведи слово:</span>
+                            <h3 class="display-heading font-extrabold text-xl text-white mt-1" id="game-target">Mitigate</h3>
+                        </div>
+                        <div id="bubble-container" class="relative bg-black/60 h-[280px] rounded-2xl border border-purple-900/20 overflow-hidden"></div>
+                    </div>
+
+                    <!-- Formulas Game Panel -->
+                    <div id="game-pane-formulas" class="hidden p-5 bg-[#090412] rounded-2xl border border-purple-900/20 space-y-4">
+                        <div class="flex justify-between items-center text-xs text-slate-400">
+                            <div>Очки: <span id="formula-score" class="font-extrabold text-pink-500">0</span></div>
+                            <div class="font-bold uppercase tracking-widest" id="formula-timer">Время: 15s</div>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-[9px] text-pink-500 font-extrabold uppercase">Какая формула описывает:</span>
+                            <h3 class="display-heading font-extrabold text-lg text-white mt-1" id="formula-quest">Сила тяжести (Ньютон)</h3>
+                        </div>
+                        <div id="formula-options-grid" class="grid grid-cols-2 gap-3 pt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 8: FUTURE LEADERS -->
+            <div id="tab-future-leaders" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-4">
+                    <h2 class="display-heading font-extrabold text-2xl text-white">🌎 Future Leaders Prep Workshop</h2>
+                    <p class="text-xs text-slate-400">Подготовка к эссе FLEX / UWC и каверзным устным интервью.</p>
+
+                    <div class="flex space-x-2 border-b border-purple-900/10 pb-3 overflow-x-auto no-scrollbar">
+                        <button onclick="toggleLeaderTool('essay')" id="btn-tool-essay" class="px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap">Winner Essays (>100 слов)</button>
+                        <button onclick="toggleLeaderTool('check')" id="btn-tool-check" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap">Оценка Твоего Эссе</button>
+                    </div>
+
+                    <div id="tool-essay" class="space-y-4">
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- Essay 1 -->
+                            <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="font-bold text-sm text-pink-500">🏆 Эссе финалиста 1 (FLEX Winner)</h4>
+                                    <span class="text-[9px] bg-pink-500/10 text-pink-500 px-2 py-0.5 rounded-full font-bold">145 слов</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed font-normal bg-black/30 p-4 rounded-xl">
+                                    "The night our local eco-club initiative was threatened by severe winter budget cuts, our team's spirit shattered. As the founder, I felt an overwhelming weight of vulnerability. Some members suggested canceling our city-wide trash cleanup drive, which had been planned for months. Instead of enforcing my authority, I sat with them in a circle, shared my fears openly, and asked for collective advice. This vulnerability unified us. Together, we designed a low-budget social campaign that engaged over fifty schools. We didn't just save our cleanup drive; we inspired hundreds of kids to start local recycling habits in their schoolyards. This experience showed me that true global leadership is not about being invulnerable, but about building trusting spaces of shared responsibility where everyone can shine."
+                                </p>
+                                <div class="bg-purple-950/10 p-3 rounded-xl text-[11px] text-slate-400 leading-relaxed">
+                                    <strong class="text-purple-400 block"><i class="fa-solid fa-heart mr-1"></i>Разбор от Саадат:</strong>
+                                    Эссе идеально раскрывает <b>уязвимость (Vulnerability)</b> и переход в <b>влияние (Impact)</b>. Обрати внимание, как автор показывает доверие к команде. Это то, что любит американская комиссия!
+                                </div>
+                            </div>
+
+                            <!-- Essay 2 -->
+                            <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="font-bold text-sm text-purple-400">🏆 Эссе финалиста 2 (UWC Winner)</h4>
+                                    <span class="text-[9px] bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded-full font-bold">135 слов</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed font-normal bg-black/30 p-4 rounded-xl">
+                                    "Sitting in a crowded classroom of sixty students in my small town, I realized that modern education is often a privilege rather than a right. I noticed that younger classmates struggled with mathematical concepts, lacking individual guidance. Determined to bridge this gap, I founded 'Math-Buddy'—a free peer-mentorship program. Initially, teachers doubted that teenagers could teach peers effectively. However, by adapting lessons into game formats, my team helped thirty struggling pupils improve their grades. This initiative didn't only boost their math performance, but it also empowered peer mentors to take active roles in our local educational sphere. In UWC, I strive to combine this passion with multicultural perspectives, building programs to provide equal academic opportunities to kids globally."
+                                </p>
+                                <div class="bg-purple-950/10 p-3 rounded-xl text-[11px] text-slate-400 leading-relaxed">
+                                    <strong class="text-purple-400 block"><i class="fa-solid fa-heart mr-1"></i>Разбор от Саадат:</strong>
+                                    Здесь превосходно реализованы столпы <b>"Why Me"</b> и <b>"Future Vision"</b>. Автор связывает свой волонтерский проект с будущей миссией в колледже.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tool-check" class="space-y-4 hidden">
+                        <textarea id="essay-text" rows="6" class="w-full bg-[#120c1d]/60 border border-purple-900/20 rounded-xl p-4 text-xs text-slate-100 focus:outline-none focus:border-pink-500" placeholder="Вставьте ваше сочинение для оценки структуры..."></textarea>
+                        
+                        <div class="flex justify-between">
+                            <button onclick="loadDemoEssay()" class="text-xs text-pink-500 hover:text-white transition bg-pink-500/10 border border-pink-500/20 px-4 py-2 rounded-xl font-bold">Вставить образец</button>
+                            <button onclick="analyzeEssay()" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl">Оценить Лидерство</button>
+                        </div>
+
+                        <div id="essay-spinner" class="hidden flex flex-col items-center justify-center p-4 space-y-2">
+                            <div class="w-6 h-6 border-2 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
+                            <span class="text-[10px] text-slate-400">Проверка эмпатии и стрессоустойчивости...</span>
+                        </div>
+
+                        <div id="essay-result-box" class="hidden bg-purple-950/15 border border-purple-900/10 p-4 rounded-xl space-y-2">
+                            <h4 class="font-bold text-pink-500 text-xs">ИИ-Рецензия на Сочинение:</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed font-normal">
+                                <b>Отличный результат (9/10)!</b> Вы отлично раскрыли лидерский потенциал и решение конфликта.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 9: DOCUMENTS -->
+            <div id="tab-documents" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-6">
+                    <div class="border-b border-purple-900/10 pb-4">
+                        <h2 class="display-heading font-extrabold text-2xl text-white">📁 База Документов и Настроек</h2>
+                        <p class="text-xs text-slate-400">Все руководства, презентации, планы запуска и инструкции в один клик.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl flex flex-col justify-between space-y-4 glass-card-hover">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-lg"><i class="fa-solid fa-gears"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-100 leading-tight">Сбор контактов в Google Форме</h4>
+                                    <p class="text-[11px] text-slate-400 mt-1">Инструкция по настройке Telegram/Email для бета-тестеров.</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-[10px] text-slate-500 font-bold uppercase">26 июн., 21:58</span>
+                                <button onclick="openDocReader('google_forms')" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-lg transition shadow-md">Open</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-950/15 border border-purple-900/10 p-5 rounded-2xl flex flex-col justify-between space-y-4 glass-card-hover">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-lg"><i class="fa-solid fa-rocket"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-100 leading-tight">План Запуска & База Контента</h4>
+                                    <p class="text-[11px] text-slate-400 mt-1">Бесплатный запуск на Netlify за 60 секунд + словари.</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-[10px] text-slate-500 font-bold uppercase">26 июн., 22:15</span>
+                                <button onclick="openDocReader('launch_plan')" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-lg transition shadow-md">Open</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 10: PREMIUM PLANS -->
+            <div id="tab-premium" class="tab-content space-y-6 hidden">
+                <div class="glass-surface p-6 rounded-3xl space-y-4">
+                    <div class="text-center space-y-1">
+                        <h2 class="display-heading font-extrabold text-2xl text-white">Выбери свой темп развития</h2>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto">Все материалы останутся бесплатными. Премиум нужен для получения индивидуального фидбека.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-purple-950/10 p-5 rounded-2xl border border-purple-900/15 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="font-extrabold text-lg text-white">FREE</h3>
+                                <div class="font-extrabold text-xl mt-1 text-pink-500">$0 / мес</div>
+                                <p class="text-[11px] text-slate-400 mt-1">24/7 Безлимитный ИИ, 250 флеш-карточек в неделю, базовые Mock-тесты и спикинг комнаты.</p>
+                            </div>
+                            <button class="w-full py-2 bg-purple-950/35 text-slate-500 text-xs font-bold rounded-xl cursor-default">Текущий тариф</button>
+                        </div>
+
+                        <div class="bg-purple-950/10 p-5 rounded-2xl border border-purple-900/15 flex flex-col justify-between space-y-4 relative">
+                            <span class="absolute -top-2 right-4 bg-purple-600 text-white text-[8px] font-bold px-2 py-0.5 rounded-full uppercase">Популярно</span>
+                            <div>
+                                <h3 class="font-extrabold text-lg text-white">PRO</h3>
+                                <div class="font-extrabold text-xl mt-1 text-pink-500">$3 / мес</div>
+                                <p class="text-[11px] text-slate-400 mt-1">Всё из Free + безлимит карточек, детальный разбор Mock-тестов ИИ и еженедельные вебинары.</p>
+                            </div>
+                            <button onclick="activatePro()" class="w-full py-2 bg-pink-500 text-white text-xs font-bold rounded-xl">Активировать</button>
+                        </div>
+
+                        <div class="bg-pink-500/10 p-5 rounded-2xl border-2 border-pink-500 flex flex-col justify-between space-y-4 relative">
+                            <span class="absolute -top-2 right-4 bg-pink-500 text-white text-[8px] font-bold px-2 py-0.5 rounded-full uppercase">Максимум</span>
+                            <div>
+                                <h3 class="font-extrabold text-lg text-pink-500">SUPER</h3>
+                                <div class="font-extrabold text-xl mt-1 text-white">$15 / мес</div>
+                                <p class="text-[11px] text-slate-400 mt-1">Живое 1-на-1 менторство, кураторы FLEX/UWC, индивидуальный ИИ-предсказатель шансов в вузы и экспертная проверка эссе.</p>
+                            </div>
+                            <button onclick="activateSuper()" class="w-full py-2 bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs font-bold rounded-xl">Активировать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- WELCOME GREETING MOTIVATIONAL MODAL -->
+    <div id="welcome-modal" class="fixed inset-0 z-[1010] flex items-center justify-center p-4 bg-black/95 backdrop-blur-2xl">
+        <div class="glass-surface max-w-md w-full rounded-3xl p-8 relative overflow-hidden text-center space-y-6 border border-pink-500/40">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-500 to-cyan-400 flex items-center justify-center text-white text-3xl mx-auto shadow-lg">
+                <i class="fa-solid fa-star animate-spin"></i>
+            </div>
+            <div class="space-y-2">
+                <span class="bg-pink-500/10 text-pink-500 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full border border-pink-500/20">Вдохновение на сегодня</span>
+                <h3 class="display-heading font-extrabold text-2xl text-white">Добро пожаловать в SAT Global!</h3>
+                <p class="text-xs text-slate-400 leading-relaxed font-semibold italic" id="welcome-quote-text">
+                    "Загружаем цитату..."
+                </p>
+            </div>
+            <div class="text-[10px] text-slate-500 font-bold">Founder: Saadat Bagdatkyzy</div>
+            <button onclick="dismissWelcomeModal()" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-xs py-3.5 rounded-xl transition shadow-lg">
+                Начать обучение ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- ONBOARDING DIAGNOSTIC MODAL -->
+    <div id="onboarding-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
+        <div class="glass-surface max-w-md w-full rounded-3xl p-6 relative overflow-hidden space-y-6">
+            <div class="absolute -right-12 -top-12 w-24 h-24 bg-pink-500/10 rounded-full blur-2xl"></div>
+            
+            <div class="text-center space-y-2">
+                <span class="bg-pink-500/10 text-pink-500 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full border border-pink-500/20">Входной контроль • 5-12 классы</span>
+                <h3 class="display-heading font-extrabold text-2xl" id="onboarding-title">Давай познакомимся</h3>
+                <p class="text-xs text-slate-400">Перед входом в закрытые разделы мы проверим твой уровень знаний.</p>
+            </div>
+
+            <!-- Onboarding Form -->
+            <form id="onboarding-form" class="space-y-4" onsubmit="submitOnboardingForm(event)">
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 tracking-wider">Имя:</label>
+                    <input type="text" id="user-firstname" required placeholder="Твое имя" class="w-full bg-purple-950/20 border border-purple-900/30 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-pink-500 transition">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 tracking-wider">Фамилия:</label>
+                    <input type="text" id="user-lastname" required placeholder="Твоя фамилия" class="w-full bg-purple-950/20 border border-purple-900/30 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-pink-500 transition">
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 tracking-wider">Класс:</label>
+                    <select id="user-class" required class="w-full bg-[#160d26] border border-purple-900/30 rounded-xl px-4 py-3 text-sm text-slate-300 focus:outline-none focus:border-pink-500 transition">
+                        <option value="" disabled selected>Выбери твой класс</option>
+                        <option value="5">5 класс</option>
+                        <option value="6">6 класс</option>
+                        <option value="7">7 класс</option>
+                        <option value="8">8 класс</option>
+                        <option value="9">9 класс</option>
+                        <option value="10">10 класс</option>
+                        <option value="11">11 класс</option>
+                        <option value="12">12 класс</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg mt-2">
+                    Перейти к Тесту ➔
+                </button>
+            </form>
+
+            <!-- Diagnostic Test Panel -->
+            <div id="diag-test-container" class="hidden space-y-4">
+                <div class="flex justify-between items-center border-b border-purple-900/20 pb-2">
+                    <span class="text-xs text-pink-500 font-extrabold uppercase" id="diag-category">Diagnostic Test</span>
+                    <span class="text-xs text-slate-400 font-bold" id="diag-progress">Вопрос 1 из 3</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <p class="text-sm font-semibold text-slate-200" id="diag-question">Вопрос загружается...</p>
+                    <div class="space-y-2 pt-2" id="diag-options"></div>
+                </div>
+
+                <button onclick="nextDiagQuestion()" id="diag-next-btn" disabled class="w-full bg-purple-950/40 text-slate-400 border border-purple-900/20 font-extrabold text-sm py-3 rounded-xl transition duration-200">
+                    Подтвердить ответ
+                </button>
+            </div>
+
+            <!-- Onboarding Results -->
+            <div id="diag-results-container" class="hidden text-center space-y-4 py-4">
+                <div class="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-3xl mx-auto shadow-lg">
+                    <i class="fa-solid fa-circle-check animate-bounce"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="display-heading font-extrabold text-xl text-emerald-400">Профиль заведен!</h4>
+                    <p class="text-xs text-slate-400">Диагностический зачет пройден: <span id="diag-score-val" class="font-bold text-white">3/3</span>.</p>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed font-normal bg-purple-950/20 border border-purple-900/20 p-3 rounded-xl">
+                    Твои баллы сохранены. На баланс начислено <span class="text-pink-500 font-bold">+100 XP</span>. Платформа для 5-12 классов полностью разблокирована!
+                </p>
+                <button onclick="closeOnboardingModal()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition">
+                    Приступить к обучению
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCUMENT READER MODAL -->
+    <div id="reader-modal" class="fixed inset-0 z-[1002] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
+        <div class="glass-surface max-w-2xl w-full max-h-[80vh] rounded-3xl p-6 flex flex-col justify-between overflow-hidden">
+            <div class="flex justify-between items-center border-b border-purple-900/10 pb-3 mb-4">
+                <h3 class="display-heading font-extrabold text-lg text-white" id="reader-title">Документ</h3>
+                <button onclick="closeDocReader()" class="w-8 h-8 rounded-full bg-purple-950/20 border border-purple-900/20 hover:border-pink-500/40 flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto no-scrollbar flex-grow text-xs leading-relaxed text-slate-300 space-y-4 p-2" id="reader-body"></div>
+
+            <div class="border-t border-purple-900/10 pt-4 mt-4 flex justify-end">
+                <button onclick="closeDocReader()" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs px-6 py-2.5 rounded-xl shadow-md transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBJECT TEST POPUP MODAL -->
+    <div id="subject-test-modal" class="fixed inset-0 z-[1005] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
+        <div class="glass-surface max-w-md w-full rounded-3xl p-6 relative overflow-hidden space-y-4">
+            <div class="flex justify-between items-center border-b border-purple-900/10 pb-2">
+                <span class="text-xs text-pink-500 font-extrabold uppercase" id="subject-test-title">Экспресс-Тест</span>
+                <button onclick="closeSubjectTest()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="space-y-3">
+                <p class="text-sm font-semibold text-slate-200" id="subject-test-question">Вопрос...</p>
+                <div class="space-y-2 pt-1" id="subject-test-options"></div>
+            </div>
+
+            <div id="subject-test-explanation" class="hidden bg-[#0a1510] border-l-4 border-emerald-500 p-3 rounded-r-xl text-xs text-slate-300"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notify" class="fixed bottom-6 right-6 z-[9999] translate-y-12 opacity-0 pointer-events-none transition-all duration-300 glass-surface px-5 py-3.5 rounded-2xl border-l-4 border-l-pink-500 flex items-center space-x-3 shadow-2xl max-w-xs">
+        <div class="text-pink-500 text-base"><i class="fa-solid fa-circle-info"></i></div>
+        <p class="text-xs text-slate-200 font-semibold" id="toast-text">Уведомление</p>
+    </div>
+
+    <footer class="border-t border-purple-900/10 py-4 text-center text-[11px] text-slate-500 relative z-10">
+        <div>&copy; 2026 SAT Global Inc. All rights reserved. Designed for educational equity.</div>
+        <div class="mt-0.5 font-bold text-pink-500">Founder & CEO: Saadat Bagdatkyzy</div>
+    </footer>
+
+    <script>
+        const motivationQuotes = [
+            "Качественное образование — это не привилегия богатых. Это твое законное право! 🎓",
+            "Репетиторы не определяют твое будущее. Твоя дисциплина и этот тренажер — да! ✨",
+            "Каждый день, когда ты выбираешь учебу вместо лени, делает тебя на шаг ближе к гранту! 💎",
+            "НИШ, РФМШ, БИЛ, FLEX или Лига Плюща — для тебя нет ничего невозможного. Действуй! 🚀",
+            "Твой потенциал безграничен. Верь в себя, как в тебя верю я! — Саадат ❤️"
+        ];
+
+        const documentsDB = {
+            'google_forms': {
+                title: 'Настройка сбора контактов в Google Формах',
+                body: `
+                    <h4 class="font-bold text-sm text-pink-500 mb-2">Способ 1: Обычное поле</h4>
+                    <p class="mb-3">Создайте текстовый вопрос и расположите его под опросом. Оставьте тумблер <b>"Обязательный"</b> выключенным.</p>
+                    <h4 class="font-bold text-sm text-pink-500 mb-2">Способ 2: Умное ветвление (Рекомендуется)</h4>
+                    <p class="mb-2">1. Разделите форму на два раздела.</p>
+                    <p class="mb-2">2. Перенесите вопрос в Раздел 2.</p>
+                    <p class="mb-3">3. Настройте вопрос 'Хочешь ли ты бета-тест?': Да -> перейти к Разделу 2, Нет -> отправить форму.</p>
+                `
+            },
+            'launch_plan': {
+                title: 'Стратегия Запуска и Наполнение Контента',
+                body: `
+                    <h4 class="font-bold text-sm text-pink-500 mb-2">Публикация на Netlify:</h4>
+                    <p class="mb-3">Сохраните код приложения как <code>index.html</code> и перетащите на сайт netlify.com/drop.</p>
+                `
+            }
+        };
+
+        const diagnosticDB = {
+            'onboarding': [
+                { q: "Выбери правильный синоним слова 'important' для IELTS/SAT:", options: ["Significant", "Very big", "Nice", "Good"], ans: "Significant" },
+                { q: "Реши логическое уравнение РФМШ: 4x - 8 = 16. Чему равен x?", options: ["4", "6", "8", "12"], ans: "6" },
+                { q: "Какова валентность Кислорода (O) в воде H2O?", options: ["I", "II", "III", "IV"], ans: "II" }
+            ]
+        };
+
+        const entQuestionsDB = {
+            'math-lit': [
+                { q: "В коробке лежат 5 синих, 3 красных и 2 зеленых шара. Какова вероятность вытащить наугад синий шар?", options: ["A) 0.5", "B) 0.3", "C) 0.2", "D) 0.1"], correct: "A) 0.5", explain: "Общее число шаров: 10. Синих шаров 5. Вероятность равна 5/10 = 0.5." },
+                { q: "Периметр прямоугольника равен 24 см, а одна из сторон — 4 см. Чему равна его площадь?", options: ["A) 16 см²", "B) 32 см²", "C) 40 см²", "D) 24 см²"], correct: "B) 32 см²", explain: "Сумма двух других сторон равна 24/2 - 4 = 8 см. Площадь: 4 * 8 = 32 см²." }
+            ],
+            'kaz-hist': [
+                { q: "В каком году была провозглашена независимость Республики Казахстан?", options: ["A) 1989 г.", "B) 1990 г.", "C) 1991 г.", "D) 1992 г."], correct: "C) 1991 г.", explain: "16 декабря 1991 года Верховный Совет Республики Казахстан принял Закон о государственной независимости." },
+                { q: "Кто был основателем Казахского ханства?", options: ["A) Керей и Жанибек", "B) Касым хан", "C) Есим хан", "D) Абылай хан"], correct: "A) Керей и Жанибек", explain: "Казахское ханство возникло в 1465 году под руководством султанов Керея и Жанибека." }
+            ],
+            'nis-logic': [
+                { q: "НИШ логика: Если вчера был четверг, то какой день недели будет через 3 дня после завтра?", options: ["A) Вторник", "B) Понедельник", "C) Среда", "D) Воскресенье"], correct: "A) Вторник", explain: "Если вчера был четверг, то сегодня пятница, завтра суббота. Через 3 дня после субботы будет вторник." }
+            ],
+            'rfms-math': [
+                { q: "РФМШ Математика: Найдите наименьшее общее кратное (НОК) чисел 12 и 15.", options: ["A) 30", "B) 60", "C) 120", "D) 180"], correct: "B) 60", explain: "Разложение: 12 = 2² * 3, 15 = 3 * 5. НОК = 2² * 3 * 5 = 60." }
+            ],
+            'bil-test': [
+                { q: "БИЛ Логика: Сколько треугольников изображено на рисунке?", options: ["A) 5", "B) 8", "C) 12", "D) 10"], correct: "B) 8", explain: "При делении треугольника на секторы получается 8 различных геометрических треугольников." }
+            ]
+        };
+
+        const formulaRushDB = [
+            { quest: "Сила трения (Закон Кулона-Амонтона)", options: ["F = μN", "F = ma", "F = kx", "P = F/S"], correct: "F = μN" },
+            { quest: "Сила тяжести", options: ["F = mg", "E = mc²", "A = Fs", "I = U/R"], correct: "F = mg" },
+            { quest: "Закон Ома для участка цепи", options: ["I = U/R", "Q = I²Rt", "U = Ed", "P = UI"], correct: "I = U/R" }
+        ];
+
+        const gameVocabulary = [
+            { word: "Mitigate", options: ["Смягчать", "Увеличивать", "Строить"], correct: "Смягчать" },
+            { word: "Transient", options: ["Временный", "Постоянный", "Тяжелый"], correct: "Временный" },
+            { word: "Eloquent", options: ["Грубый", "Красноречивый", "Тихий"], correct: "Красноречивый" }
+        ];
+
+        const widgetWordDB = [
+            { word: "Anomalous", def: "Аномальный, нетипичный. Отклоняющийся от общей нормы." },
+            { word: "Assiduous", def: "Усердный, кропотливый. Показывающий прилежание и усердие." },
+            { word: "Eloquent", def: "Красноречивый. Умеющий говорить красиво и убедительно." }
+        ];
+
+        const subjectTestsDB = {
+            'algebra': { title: 'Алгебра & SAT Math', q: 'Найдите корни квадратного уравнения: x² - 5x + 6 = 0', options: ['x = 2, x = 3', 'x = 1, x = 6', 'x = -2, x = -3'], correct: 'x = 2, x = 3', explain: 'Разложим на множители: (x - 2)(x - 3) = 0. Корни x = 2 и x = 3.' },
+            'physics': { title: 'Physics Core', q: 'Какая сила удерживает планеты на орбитах вокруг Солнца?', options: ['Гравитационная', 'Сила трения', 'Магнитная'], correct: 'Гравитационная', explain: 'Закон тяготения Ньютона гласит, что все тела притягиваются с гравитационной силой.' },
+            'chemistry': { title: 'Chemistry Core', q: 'Какова валентность Кислорода (O) в большинстве соединений?', options: ['I', 'II', 'III', 'IV'], correct: 'II', explain: 'Кислород имеет постоянную валентность II во множестве оксидов.' }
+        };
+
+        // --- STREAMING_CHUNK: State parameters initializing... ---
+        let currentTab = 'home';
+        let currentStreak = 10;
+        let activeWordIdx = 0;
+        let isRegistered = false;
+        let targetTabAfterOnboarding = 'home';
+        
+        let diagQuestions = [];
+        let diagIndex = 0;
+        let diagScore = 0;
+        let selectedDiagAns = null;
+
+        let activeGameRound = 1;
+        let playerScore = 0;
+        let botScore = 0;
+        let botThinkingInterval = null;
+        let correctRoundAnswer = "";
+
+        let currentVoiceTutor = 'casual';
+
+        let currentEntSubject = 'math-lit';
+        let entIdx = 0;
+        let entScore = 0;
+
+        let currentIeltsSec = 'listening';
+        let audioPlaying = false;
+        let audioInterval = null;
+        let audioProgress = 0;
+
+        let formulaScore = 0;
+        let formulaGameTimer = null;
+        let formulaTimeLeft = 15;
+        let currentFormulaIdx = 0;
+
+        // Leaderboard Mock Database
+        let ratingUsers = [
+            { pos: 1, tag: "🥇 1", name: "Liam (USA)", subtitle: "Претендент на SUPER", score: 1500, avatar: "LM", bg: "bg-indigo-600" },
+            { pos: 2, tag: "🥈 2", name: "Anya (KAZ)", subtitle: "Претендент на PRO", score: 1350, avatar: "AN", bg: "bg-emerald-600" },
+            { pos: 3, tag: "🥉 3", name: "Ты (Казахстан)", subtitle: "До 2-го места всего 100 XP!", score: 1250, avatar: "YOU", bg: "bg-pink-500", self: true }
+        ];
+
+        // --- STREAMING_CHUNK: Motivational Welcome dialog handling... ---
+        function dismissWelcomeModal() {
+            document.getElementById('welcome-modal').classList.add('hidden');
+        }
+
+        // --- STREAMING_CHUNK: Leaderboard rendering... ---
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboard-container');
+            if(!container) return;
+            container.innerHTML = '';
+
+            ratingUsers.sort((a,b) => b.score - a.score).forEach((u, index) => {
+                u.pos = index + 1;
+                if (u.pos === 1) u.tag = "🥇 1";
+                else if (u.pos === 2) u.tag = "🥈 2";
+                else if (u.pos === 3) u.tag = "🥉 3";
+                else u.tag = `   ${u.pos}`;
+
+                const card = document.createElement('div');
+                if (u.self) {
+                    card.className = "flex items-center justify-between bg-pink-500/10 p-3 rounded-xl border-l-4 border-pink-500 shadow-md";
+                } else {
+                    card.className = "flex items-center justify-between bg-purple-950/10 p-3 rounded-xl border border-purple-900/10";
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="font-extrabold text-slate-300 text-sm w-8">${u.tag}</span>
+                        <div class="w-8 h-8 rounded-full ${u.bg} flex items-center justify-center font-bold text-white text-xs">${u.avatar}</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">${u.name}</div>
+                            <div class="text-[9px] ${u.self ? 'text-slate-400' : 'text-pink-500'} font-semibold">${u.subtitle}</div>
+                        </div>
+                    </div>
+                    <span class="font-extrabold text-sm text-pink-500">${u.score} XP</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notify');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            
+            toast.className = "fixed bottom-6 right-6 z-[9999] translate-y-0 opacity-100 glass-surface px-5 py-3.5 rounded-2xl border-l-4 border-l-pink-500 flex items-center space-x-3 shadow-2xl max-w-xs";
+            
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 z-[9999] translate-y-12 opacity-0 pointer-events-none transition-all duration-300 glass-surface px-5 py-3.5 rounded-2xl border-l-4 border-l-pink-500 flex items-center space-x-3 shadow-2xl max-w-xs";
+            }, 2500);
+        }
+
+        // --- STREAMING_CHUNK: Onboarding procedures with grades 5-12 settings... ---
+        function openOnboardingModal() {
+            const modal = document.getElementById('onboarding-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('onboarding-form').classList.remove('hidden');
+            document.getElementById('diag-test-container').classList.add('hidden');
+            document.getElementById('diag-results-container').classList.add('hidden');
+        }
+
+        function submitOnboardingForm(e) {
+            e.preventDefault();
+            document.getElementById('onboarding-form').classList.add('hidden');
+            document.getElementById('diag-test-container').classList.remove('hidden');
+            
+            diagQuestions = diagnosticDB.onboarding;
+            diagIndex = 0;
+            diagScore = 0;
+            loadDiagQuestion();
+        }
+
+        function loadDiagQuestion() {
+            selectedDiagAns = null;
+            document.getElementById('diag-next-btn').disabled = true;
+            document.getElementById('diag-next-btn').className = "w-full bg-purple-950/40 text-slate-400 border border-purple-900/20 font-extrabold text-sm py-3 rounded-xl";
+
+            const currentQ = diagQuestions[diagIndex];
+            document.getElementById('diag-progress').innerText = `Вопрос ${diagIndex + 1} из ${diagQuestions.length}`;
+            document.getElementById('diag-question').innerText = currentQ.q;
+
+            const optionsBox = document.getElementById('diag-options');
+            optionsBox.innerHTML = '';
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 bg-purple-950/20 border border-purple-900/20 rounded-xl hover:border-pink-500/50 transition text-xs font-semibold";
+                btn.innerText = opt;
+                btn.onclick = () => selectDiagOption(btn, opt);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function selectDiagOption(btn, val) {
+            selectedDiagAns = val;
+            document.querySelectorAll('#diag-options button').forEach(b => {
+                b.className = "w-full text-left p-3 bg-purple-950/20 border border-purple-900/20 rounded-xl hover:border-pink-500/50 transition text-xs font-semibold";
+            });
+            btn.className = "w-full text-left p-3 bg-pink-500/10 border border-pink-500/50 text-pink-500 rounded-xl transition text-xs font-extrabold shadow-md";
+
+            const nextBtn = document.getElementById('diag-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg";
+        }
+
+        function nextDiagQuestion() {
+            const currentQ = diagQuestions[diagIndex];
+            if (selectedDiagAns === currentQ.ans) {
+                diagScore++;
+            }
+
+            diagIndex++;
+            if (diagIndex < diagQuestions.length) {
+                loadDiagQuestion();
+            } else {
+                document.getElementById('diag-test-container').classList.add('hidden');
+                document.getElementById('diag-results-container').classList.remove('hidden');
+                document.getElementById('diag-score-val').innerText = `${diagScore} из ${diagQuestions.length}`;
+                
+                isRegistered = true;
+                
+                const fName = document.getElementById('user-firstname').value.trim();
+                const lName = document.getElementById('user-lastname').value.trim();
+                const userCls = document.getElementById('user-class').value;
+
+                const myRank = ratingUsers.find(u => u.self);
+                if (myRank) {
+                    myRank.name = `${fName} ${lName}`;
+                    myRank.subtitle = `${userCls} класс • Оценка: ${diagScore}/3`;
+                    myRank.score += (diagScore * 50) + 100;
+                }
+                renderLeaderboard();
+            }
+        }
+
+        function closeOnboardingModal() {
+            document.getElementById('onboarding-modal').classList.add('hidden');
+            document.getElementById('onboarding-modal').classList.remove('flex');
+            switchTab(targetTabAfterOnboarding);
+        }
+
+        // --- STREAMING_CHUNK: Tab navigation handling... ---
+        function switchTab(tabId) {
+            const lockedTabs = ['ai-arena', 'exam-lab', 'future-leaders', 'game-arena', 'speaking-rooms', 'ent-prep'];
+            if (lockedTabs.includes(tabId) && !isRegistered) {
+                targetTabAfterOnboarding = tabId;
+                openOnboardingModal();
+                return;
+            }
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.className = "nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold text-slate-400 hover:text-slate-200 hover:bg-purple-950/10 transition border-l-2 border-transparent";
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-btn w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl font-bold transition bg-pink-900/20 text-pink-500 border-l-2 border-pink-500";
+            }
+            currentTab = tabId;
+
+            if (tabId === 'ent-prep') {
+                loadEntQuestion();
+            }
+        }
+
+        // --- STREAMING_CHUNK: ielts.gg section features (Listening, Reading, Writing)... ---
+        function switchIeltsSection(sectionId) {
+            currentIeltsSec = sectionId;
+            document.querySelectorAll('.ielts-sub-btn').forEach(btn => {
+                btn.className = "ielts-sub-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap";
+            });
+            document.getElementById(`btn-ielts-${sectionId}`).className = "ielts-sub-btn px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap";
+
+            document.getElementById('ielts-listening-box').classList.add('hidden');
+            document.getElementById('ielts-reading-box').classList.add('hidden');
+            document.getElementById('ielts-writing-box').classList.add('hidden');
+
+            document.getElementById(`ielts-${sectionId}-box`).classList.remove('hidden');
+        }
+
+        function toggleAudioSimulation() {
+            const progress = document.getElementById('audio-progress-bar');
+            const icon = document.getElementById('audio-play-icon');
+            if (audioPlaying) {
+                clearInterval(audioInterval);
+                icon.className = "fa-solid fa-play";
+                audioPlaying = false;
+            } else {
+                icon.className = "fa-solid fa-pause";
+                audioPlaying = true;
+                audioInterval = setInterval(() => {
+                    audioProgress += 2;
+                    progress.style.width = `${audioProgress}%`;
+                    if (audioProgress >= 100) {
+                        clearInterval(audioInterval);
+                        audioPlaying = false;
+                        icon.className = "fa-solid fa-play";
+                        audioProgress = 0;
+                        progress.style.width = '0%';
+                        showToast("Аудио завершено!");
+                    }
+                }, 300);
+            }
+        }
+
+        function explainListeningTrick(word) {
+            showToast(`Разбор уловки: Название даты "${word}" должно записываться строго по регламенту.`);
+        }
+
+        function checkListeningAnswer() {
+            const input = document.getElementById('listening-ans-input').value.trim().toLowerCase();
+            if (input.includes("15") && input.includes("june")) {
+                showToast("Отлично! Правильный ответ для IELTS (+20 XP)");
+            } else {
+                showToast("Увы, ответ не совпал с ключом. Попробуйте еще раз!");
+            }
+        }
+
+        function showLocateExplain(term, explanation) {
+            const box = document.getElementById('locate-explain-box');
+            box.innerHTML = `<strong>Locate & Explain:</strong> ${explanation}`;
+            box.classList.remove('hidden');
+        }
+
+        function chooseReadingOption(isCorrect) {
+            const box = document.getElementById('locate-explain-box');
+            box.classList.remove('hidden');
+            if (isCorrect) {
+                box.innerHTML = "<strong>Неверно.</strong> Прочтите выделенную желтым цветом область.";
+            } else {
+                box.innerHTML = "<strong>Верно!</strong> ИИ-Разбор: Текст подтверждает, что автоматизация создает больше инженерных вакансий.";
+            }
+        }
+
+        function analyzeIeltsWriting() {
+            const text = document.getElementById('ielts-writing-textarea').value.trim();
+            const feedback = document.getElementById('ielts-writing-feedback');
+            if (!text) {
+                showToast("Введите текст для оценки!");
+                return;
+            }
+            feedback.innerHTML = "Анализируем текст по критериям IELTS Task Response & Coherence...";
+            feedback.classList.remove('hidden');
+            setTimeout(() => {
+                feedback.innerHTML = `
+                    <strong>IELTS ИИ-Оценка (Райтинг):</strong> Band 7.0<br>
+                    • <i>Task Response:</i> Хороший охват темы.<br>
+                    • <i>Grammar Range:</i> Добавьте больше пассивных конструкций.
+                `;
+            }, 1200);
+        }
+
+        // --- STREAMING_CHUNK: ЕНТ, НИШ, РФМШ, БИЛ preparation logic... ---
+        function switchEntSubject(subjId) {
+            currentEntSubject = subjId;
+            entIdx = 0;
+            
+            document.querySelectorAll('.ent-tab-btn').forEach(btn => {
+                btn.className = "ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap";
+            });
+            document.getElementById(`btn-ent-${subjId.split('-')[0]}`).className = "ent-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap";
+
+            const titles = {
+                'math-lit': 'Математическая грамотность',
+                'kaz-hist': 'История Казахстана',
+                'nis-logic': 'НИШ Логика & Пространственное мышление',
+                'rfms-math': 'РФМШ Математическая база',
+                'bil-test': 'БИЛ Математика & Логика'
+            };
+            document.getElementById('ent-subject-title').innerText = titles[subjId];
+            loadEntQuestion();
+        }
+
+        function loadEntQuestion() {
+            document.getElementById('ent-explanation').classList.add('hidden');
+
+            const list = entQuestionsDB[currentEntSubject];
+            const currentQ = list[entIdx];
+
+            document.getElementById('ent-progress-lbl').innerText = `Вопрос ${entIdx + 1} из ${list.length}`;
+            document.getElementById('ent-question-text').innerText = currentQ.q;
+
+            const optionsBox = document.getElementById('ent-options-box');
+            optionsBox.innerHTML = '';
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 bg-purple-950/25 border border-purple-900/10 rounded-xl hover:border-pink-500/50 transition text-xs font-semibold";
+                btn.innerText = opt;
+                btn.onclick = () => selectEntAnswer(btn, opt, currentQ.correct, currentQ.explain);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function selectEntAnswer(element, chosen, correct, explanation) {
+            document.querySelectorAll('#ent-options-box button').forEach(b => b.disabled = true);
+            
+            const expBox = document.getElementById('ent-explanation');
+            const status = document.getElementById('ent-result-status');
+            const expText = document.getElementById('ent-explanation-text');
+
+            expBox.classList.remove('hidden');
+            expText.innerText = explanation;
+
+            if (chosen.trim().startsWith(correct.trim().substring(0, 2))) {
+                element.className = "w-full text-left p-3.5 bg-emerald-500/25 border border-emerald-500 text-emerald-400 rounded-xl transition text-xs font-bold";
+                status.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i>Браво! Жауап дұрыс.`;
+                entScore += 20;
+                document.getElementById('ent-score-counter').innerText = `Очки: ${entScore} XP`;
+
+                const myRank = ratingUsers.find(u => u.self);
+                if (myRank) {
+                    myRank.score += 20;
+                    renderLeaderboard();
+                }
+            } else {
+                element.className = "w-full text-left p-3.5 bg-pink-500/25 border border-pink-500 text-pink-400 rounded-xl transition text-xs font-bold";
+                status.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i>Қате жауап.`;
+            }
+        }
+
+        function loadNextEntQuestion() {
+            const list = entQuestionsDB[currentEntSubject];
+            entIdx = (entIdx + 1) % list.length;
+            loadEntQuestion();
+        }
+
+        // --- STREAMING_CHUNK: Game Arena logic with Formula Rush... ---
+        function startGame(type) {
+            document.getElementById('games-lobby-list').classList.add('hidden');
+            if (type === 'bubbles') {
+                document.getElementById('game-pane-bubbles').classList.remove('hidden');
+                activeGameRound = 1;
+                playerScore = 0;
+                botScore = 0;
+                loadGameRound();
+            } else if (type === 'formulas') {
+                document.getElementById('game-pane-formulas').classList.remove('hidden');
+                formulaScore = 0;
+                formulaTimeLeft = 15;
+                currentFormulaIdx = 0;
+                loadFormulaRound();
+                startFormulaTimer();
+            }
+        }
+
+        function loadGameRound() {
+            if (activeGameRound > 3) {
+                endGame('bubbles');
+                return;
+            }
+            document.getElementById('round-num').innerText = activeGameRound;
+            document.getElementById('player-score').innerText = playerScore;
+            document.getElementById('bot-score').innerText = botScore;
+
+            const roundData = gameVocabulary[activeGameRound - 1];
+            document.getElementById('game-target').innerText = roundData.word;
+            correctRoundAnswer = roundData.correct;
+
+            const arena = document.getElementById('bubble-container');
+            arena.innerHTML = '';
+
+            const cols = [15, 45, 75];
+            const shuffled = [...roundData.options].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((opt, idx) => {
+                const bubble = document.createElement('div');
+                bubble.className = "game-bubble-node absolute w-24 h-24 rounded-full flex items-center justify-center text-center p-3 text-[10px] font-bold text-white border border-pink-500/30 select-none cursor-pointer";
+                bubble.style.left = `${cols[idx]}%`;
+                bubble.style.background = "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15) 0%, rgba(219,39,119,0.08) 40%, transparent 80%)";
+                bubble.style.backdropFilter = "blur(10px)";
+                bubble.innerText = opt;
+                bubble.onclick = () => popBubble(bubble, opt);
+
+                arena.appendChild(bubble);
+            });
+
+            startBotThinking();
+        }
+
+        function startBotThinking() {
+            const bar = document.getElementById('bot-thinking-bar');
+            bar.style.width = '0%';
+            
+            let progress = 0;
+            const stepSpeed = Math.random() * 35 + 25; 
+
+            if (botThinkingInterval) clearInterval(botThinkingInterval);
+            botThinkingInterval = setInterval(() => {
+                progress += 2;
+                bar.style.width = `${progress}%`;
+
+                if (progress >= 100) {
+                    clearInterval(botThinkingInterval);
+                    botScore++;
+                    showToast("Ой! Бот Аня лопнула правильный пузырь быстрее тебя!");
+                    nextRound();
+                }
+            }, stepSpeed);
+        }
+
+        function popBubble(element, chosen) {
+            clearInterval(botThinkingInterval);
+            element.style.transform = "scale(0)";
+            element.style.opacity = "0";
+
+            if (chosen === correctRoundAnswer) {
+                playerScore++;
+                showToast("Отлично! Правильный перевод (+15 XP)");
+            } else {
+                botScore++;
+                showToast("Увы, это ошибка! Очко уходит боту.");
+            }
+            nextRound();
+        }
+
+        function nextRound() {
+            activeGameRound++;
+            setTimeout(loadGameRound, 1200);
+        }
+
+        // Formula Rush Game Loop
+        function loadFormulaRound() {
+            const data = formulaRushDB[currentFormulaIdx];
+            document.getElementById('formula-quest').innerText = data.quest;
+
+            const container = document.getElementById('formula-options-grid');
+            container.innerHTML = '';
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "p-4 bg-purple-950/30 border border-purple-900/20 text-slate-100 font-bold rounded-xl text-xs hover:border-pink-500 transition";
+                btn.innerText = opt;
+                btn.onclick = () => chooseFormulaAns(btn, opt, data.correct);
+                container.appendChild(btn);
+            });
+        }
+
+        function chooseFormulaAns(btn, val, correct) {
+            if (val === correct) {
+                formulaScore += 10;
+                document.getElementById('formula-score').innerText = formulaScore;
+                showToast("Верная формула! (+10 XP)");
+            } else {
+                showToast("Неверный выбор!");
+            }
+            currentFormulaIdx = (currentFormulaIdx + 1) % formulaRushDB.length;
+            loadFormulaRound();
+        }
+
+        function startFormulaTimer() {
+            if (formulaGameTimer) clearInterval(formulaGameTimer);
+            formulaGameTimer = setInterval(() => {
+                formulaTimeLeft--;
+                document.getElementById('formula-timer').innerText = `Время: ${formulaTimeLeft}s`;
+                if (formulaTimeLeft <= 0) {
+                    clearInterval(formulaGameTimer);
+                    endGame('formulas');
+                }
+            }, 1000);
+        }
+
+        function endGame(type) {
+            document.getElementById('games-lobby-list').classList.remove('hidden');
+            document.getElementById('game-pane-bubbles').classList.add('hidden');
+            document.getElementById('game-pane-formulas').classList.add('hidden');
+
+            if (type === 'bubbles') {
+                showToast(`Игра окончена! Счет: ${playerScore}:${botScore}`);
+            } else if (type === 'formulas') {
+                showToast(`Формульный штурм окончен! Итоговые очки: ${formulaScore}`);
+            }
+        }
+
+        // --- STREAMING_CHUNK: Voice Arena tutors simulation logic... ---
+        function selectVoiceTutor(tutorId) {
+            currentVoiceTutor = tutorId;
+            document.querySelectorAll('.voice-tutor-btn').forEach(b => {
+                b.className = "voice-tutor-btn p-4 rounded-xl border border-purple-900/20 bg-purple-950/15 text-left space-y-1 transition duration-200";
+            });
+            document.getElementById(`tutor-${tutorId}`).className = "voice-tutor-btn p-4 rounded-xl border border-pink-500 bg-pink-500/10 text-left space-y-1 transition duration-200";
+
+            const chat = document.getElementById('voice-chat-box');
+            document.getElementById('voice-analysis-panel').classList.add('hidden');
+            
+            const welcomeText = {
+                'casual': 'Hello! Let\'s talk about your studies. What is your favorite subject at school? ⚽',
+                'ielts': 'Welcome to IELTS Speaking examiner module. Tell me: What kind of books do you like to read? 📚',
+                'physics': 'Hello student! Ready to explain the formula friction or Newton\'s friction law? Let\'s test your physics! ⚛️',
+                'flex': 'Welcome to FLEX Interview simulation! Question: How would you respect your host family religious rules? 🌎'
+            };
+            chat.innerHTML = `
+                <div class="flex items-start space-x-2">
+                    <div class="w-7 h-7 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-500 font-bold text-xs">AI</div>
+                    <div class="bg-purple-950/25 border border-purple-900/10 p-3 rounded-xl max-w-[80%] text-slate-300">
+                        ${welcomeText[tutorId]}
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendVoiceMessage() {
+            const input = document.getElementById('voice-chat-input');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const chat = document.getElementById('voice-chat-box');
+            chat.innerHTML += `
+                <div class="flex items-start space-x-2 justify-end">
+                    <div class="bg-pink-500 text-white p-3 rounded-xl max-w-[80%] font-semibold">
+                        ${val}
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            setTimeout(() => {
+                let response = "That is a very good point! Let's continue.";
+                chat.innerHTML += `
+                    <div class="flex items-start space-x-2">
+                        <div class="w-7 h-7 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-500 font-bold text-xs">AI</div>
+                        <div class="bg-purple-950/25 border border-purple-900/10 p-3 rounded-xl max-w-[80%] text-slate-300">
+                            ${response}
+                        </div>
+                    </div>
+                `;
+                chat.scrollTop = chat.scrollHeight;
+            }, 1000);
+        }
+
+        function simulateVoiceSpeech() {
+            document.getElementById('voice-chat-input').value = "I believe that solving daily academic problems prepares us for real global challenges.";
+        }
+
+        // --- STREAMING_CHUNK: Daily Spark Recommendations... ---
+        function toggleSparkCategory(category) {
+            const list = ['music', 'cinema', 'cartoons', 'books', 'memes'];
+            list.forEach(item => {
+                document.getElementById(`spark-${item}`).classList.add('hidden');
+                document.getElementById(`btn-spark-${item}`).className = "spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap";
+            });
+
+            document.getElementById(`spark-${category}`).classList.remove('hidden');
+            document.getElementById(`btn-spark-${category}`).className = "spark-tab-btn px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap";
+        }
+
+        function listenSong(song) {
+            document.getElementById('billie-eq').classList.add('hidden');
+            document.getElementById('taylor-eq').classList.add('hidden');
+            document.getElementById(`${song}-eq`).classList.remove('hidden');
+            showToast('Разбор песни запущен! +10 XP.');
+        }
+
+        // --- STREAMING_CHUNK: Subject express tests... ---
+        function startInstantSubjectTest(subjectId) {
+            const testData = subjectTestsDB[subjectId];
+            document.getElementById('subject-test-title').innerText = testData.title;
+            document.getElementById('subject-test-question').innerText = testData.q;
+            document.getElementById('subject-test-explanation').classList.add('hidden');
+
+            const optionsBox = document.getElementById('subject-test-options');
+            optionsBox.innerHTML = '';
+
+            testData.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 bg-purple-950/25 border border-purple-900/10 rounded-xl hover:border-pink-500/50 transition text-xs font-semibold";
+                btn.innerText = opt;
+                btn.onclick = () => submitSubjectAnswer(btn, opt, testData.correct, testData.explain);
+                optionsBox.appendChild(btn);
+            });
+
+            const modal = document.getElementById('subject-test-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function submitSubjectAnswer(btn, chosen, correct, explanation) {
+            document.querySelectorAll('#subject-test-options button').forEach(b => b.disabled = true);
+            const expBox = document.getElementById('subject-test-explanation');
+            expBox.classList.remove('hidden');
+            
+            if (chosen === correct) {
+                btn.className = "w-full text-left p-3.5 bg-emerald-500/25 border border-emerald-500 text-emerald-400 rounded-xl transition text-xs font-bold";
+                expBox.innerHTML = `<strong>Верно!</strong> ${explanation}`;
+                showToast("Правильный ответ! +20 XP");
+            } else {
+                btn.className = "w-full text-left p-3.5 bg-pink-500/25 border border-pink-500 text-pink-400 rounded-xl transition text-xs font-bold";
+                expBox.innerHTML = `<strong>Неверно. Правильный ответ: ${correct}.</strong> ${explanation}`;
+            }
+        }
+
+        function closeSubjectTest() {
+            const modal = document.getElementById('subject-test-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- STREAMING_CHUNK: Future Leaders Essay Analyzer... ---
+        function toggleLeaderTool(toolId) {
+            document.getElementById('tool-essay').classList.add('hidden');
+            document.getElementById('tool-check').classList.add('hidden');
+            document.getElementById('btn-tool-essay').className = "px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap";
+            document.getElementById('btn-tool-check').className = "px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 whitespace-nowrap";
+
+            document.getElementById(`tool-${toolId}`).classList.remove('hidden');
+            document.getElementById(`btn-tool-${toolId}`).className = "px-4 py-2 rounded-lg text-xs font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20 whitespace-nowrap";
+        }
+
+        function loadDemoEssay() {
+            document.getElementById('essay-text').value = "Leadership is not about commanding others; it is about building bridges of trust. In my secondary school, our yearbook team faced a critical delay due to layout disagreements. Instead of enforcing my vision, I scheduled a round-table compromise and assigned sub-tasks according to each member's core strengths.";
+        }
+
+        function analyzeEssay() {
+            const text = document.getElementById('essay-text').value.trim();
+            if (!text) {
+                showToast("Введи текст эссе перед оценкой!");
+                return;
+            }
+            document.getElementById('essay-result-box').classList.add('hidden');
+            document.getElementById('essay-spinner').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('essay-spinner').classList.add('hidden');
+                document.getElementById('essay-result-box').classList.remove('hidden');
+                showToast("Эссе успешно проанализировано ИИ! +20 XP");
+            }, 1500);
+        }
+
+        // --- STREAMING_CHUNK: Saved words dictionary logic... ---
+        function saveWord() {
+            showToast("Слово сохранено! Доступно: 249 / 250 лимитов на эту неделю.");
+        }
+
+        function changeWidgetWord() {
+            activeWordIdx = (activeWordIdx + 1) % widgetWordDB.length;
+            document.getElementById('widget-word').innerText = widgetWordDB[activeWordIdx].word;
+            document.getElementById('widget-def').innerText = widgetWordDB[activeWordIdx].def;
+        }
+
+        // --- STREAMING_CHUNK: Document reader integration... ---
+        function openDocReader(docId) {
+            const doc = documentsDB[docId];
+            document.getElementById('reader-title').innerText = doc.title;
+            document.getElementById('reader-body').innerHTML = doc.body;
+
+            const modal = document.getElementById('reader-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDocReader() {
+            const modal = document.getElementById('reader-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- STREAMING_CHUNK: Subscriptions logic... ---
+        function activatePro() {
+            showToast("Подписка PRO активирована! Доступ ко всем вебинарам открыт.");
+            document.getElementById('timer-left').innerText = "PRO АКТИВЕН";
+        }
+
+        function activateSuper() {
+            showToast("Подписка SUPER активирована! Поздравляем!");
+            document.getElementById('timer-left').innerText = "SUPER АКТИВЕН";
+        }
+
+        // --- STREAMING_CHUNK: Light/Dark Mode Switch... ---
+        function toggleTheme() {
+            document.body.classList.toggle('is-light');
+            const ico = document.getElementById('theme-ico');
+            if (document.body.classList.contains('is-light')) {
+                ico.className = "fa-solid fa-sun text-pink-500 text-base";
+            } else {
+                ico.className = "fa-solid fa-moon text-pink-500 text-base";
+            }
+        }
+
+        // --- STREAMING_CHUNK: Cursor particle dynamics and animations... ---
+        const cursor = document.getElementById('custom-cursor');
+        let mX = 0, mY = 0, cX = 0, cY = 0;
+
+        if (window.innerWidth >= 1024) {
+            cursor.style.display = 'block';
+            document.addEventListener('mousemove', (e) => {
+                mX = e.clientX;
+                mY = e.clientY;
+            });
+            function animCursor() {
+                cX += (mX - cX) * 0.12;
+                cY += (mY - cY) * 0.12;
+                cursor.style.transform = `translate(-50%, -50%) translate3d(${cX}px, ${cY}px, 0)`;
+                requestAnimationFrame(animCursor);
+            }
+            animCursor();
+        }
+
+        // --- STREAMING_CHUNK: Interactive glass particle loop config... ---
+        const canvas = document.getElementById('ambient-bubble-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const fw = document.getElementById('fireworks-canvas');
+            fw.width = window.innerWidth;
+            fw.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class BubbleParticle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 20;
+                this.radius = Math.random() * 5 + 1.5;
+                this.speedY = -(Math.random() * 0.8 + 0.2);
+                this.opacity = Math.random() * 0.22 + 0.05;
+            }
+            update() {
+                this.y += this.speedY;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(219, 39, 119, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) particles.push(new BubbleParticle());
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        // Welcome Popup Loader on window launch
+        window.onload = () => {
+            const randomQuote = motivationQuotes[Math.floor(Math.random() * motivationQuotes.length)];
+            document.getElementById('welcome-quote-text').innerText = `"${randomQuote}"`;
+            renderLeaderboard();
+            document.getElementById('dynamic-streak-quote').innerText = `"${motivationQuotes[4]}"`;
+        };
+    </script>
+</body>
+</html>
